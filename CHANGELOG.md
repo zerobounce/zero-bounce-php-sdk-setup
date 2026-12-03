@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.2.0] - 2026-12-03
+
 ### Added
 
 - `ZBValidateOptions::$awaitDomainInfo`: sends `await=true|false` on `validate` (GET and POST) only when set, parsed strictly like `domainInfo`. It only has an effect with `domainInfo = true`, can add up to about 30 s (keep the HTTP timeout at 60 s or more; the default is 120 s) and is never sent on `validateBatch`.
@@ -450,7 +452,8 @@ This release has breaking changes. Read the **Breaking** entries under Changed b
 
 - Initial release: `getCredits`, `getApiUsage`, `validate`, and the bulk file methods.
 
-[Unreleased]: https://github.com/zerobounce/zero-bounce-php-sdk-setup/compare/v4.1.0...HEAD
+[Unreleased]: https://github.com/zerobounce/zero-bounce-php-sdk-setup/compare/v4.2.0...HEAD
+[4.2.0]: https://github.com/zerobounce/zero-bounce-php-sdk-setup/compare/v4.1.0...v4.2.0
 [4.1.0]: https://github.com/zerobounce/zero-bounce-php-sdk-setup/compare/v4.0.0...v4.1.0
 [4.0.0]: https://github.com/zerobounce/zero-bounce-php-sdk-setup/compare/v3.0.0...v4.0.0
 [3.0.1]: https://github.com/zerobounce/zero-bounce-php-sdk-setup/compare/v3.0.0...v3.0.1
