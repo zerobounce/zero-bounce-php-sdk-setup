@@ -155,8 +155,13 @@ $status = $response->status;
 use ZeroBounce\SDK\ZBValidateOptions;
 
 $options = new ZBValidateOptions();
-// domainInfo adds domainWebsiteExists and domainRegistrantCompanyName.
+// domainInfo adds domainWebsiteExists ("true", "false" or "unchecked") and
+// domainRegistrantCompanyName (a name, "not_found" or "unchecked").
 $options->domainInfo = true;
+// awaitDomainInfo (with domainInfo) waits for the domain checks, which can add up to
+// about 30 s, and adds domainDetectedServices. Keep the HTTP timeout at 60 s or more
+// (the default is 120 s). Only validate sends it, never validateBatch.
+$options->awaitDomainInfo = true;
 // greylistProcessing re-runs a greylisted address instead of returning unknown.
 $options->greylistProcessing = true;
 // callbackUrl is only allowed together with greylistProcessing = true.
@@ -168,6 +173,11 @@ $response = ZeroBounce::Instance()->validate("<EMAIL_ADDRESS>", null, $options);
 // instead of a result; validate again in about 30 minutes to pick it up.
 echo $response->message;
 echo $response->domainWebsiteExists;
+if ($response->domainDetectedServices !== null) {
+    foreach ($response->domainDetectedServices->services as $service) {
+        echo $service->name, ' (', $service->key, ', ', $service->category, ")\n";
+    }
+}
 ```
 
 - S3 and SFTP/FTP bulk jobs:

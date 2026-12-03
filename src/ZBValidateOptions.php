@@ -23,6 +23,14 @@ class ZBValidateOptions
     public $domainInfo;
 
     /**
+     * @var bool|null With domainInfo = true, waits for the domain checks to finish and adds
+     * domainDetectedServices to the response. Only has an effect together with domainInfo, can add
+     * up to about 30 seconds, and is not sent on validateBatch. Keep the HTTP timeout at 60 seconds
+     * or more (the SDK default is 120).
+     */
+    public $awaitDomainInfo;
+
+    /**
      * @var bool|null When true, a greylisted address is processed again instead of
      * being returned as unknown.
      */

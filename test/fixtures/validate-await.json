@@ -1,0 +1,45 @@
+{
+  "address": "support@example.com",
+  "status": "invalid",
+  "sub_status": "mailbox_not_found",
+  "free_email": false,
+  "catchall_domain": true,
+  "did_you_mean": null,
+  "account": "support",
+  "domain": "example.com",
+  "domain_age_days": "6995",
+  "smtp_provider": "microsoft",
+  "mx_found": "true",
+  "mx_record": "mx.example.com",
+  "firstname": null,
+  "lastname": null,
+  "gender": null,
+  "country": null,
+  "region": null,
+  "city": null,
+  "zipcode": null,
+  "processed_at": "2026-12-03 17:54:06.369",
+  "domain_website_exists": "true",
+  "domain_registrant_company_name": "not_found",
+  "domain_detected_services": {
+    "integrations": [
+      {
+        "name": "Shopify",
+        "key": "shopify",
+        "category": "Sales & Marketing"
+      },
+      {
+        "name": "Stripe",
+        "key": "stripe",
+        "category": "Developer & Cloud"
+      }
+    ],
+    "services": [
+      {
+        "name": "Microsoft 365",
+        "key": "microsoft_365",
+        "category": "Productivity & Collaboration"
+      }
+    ]
+  }
+}

@@ -127,6 +127,9 @@ class FieldTypesTest extends TestCase
             foreach (array_keys(self::call($model, 'fieldTypes')) as $key) {
                 $typed[] = $model->getClassKey($key);
             }
+            foreach (array_keys(self::call($model, 'objectShapes')) as $key) {
+                $typed[] = $model->getClassKey($key);
+            }
             foreach ((new \ReflectionClass($model))->getProperties(\ReflectionProperty::IS_PUBLIC) as $property) {
                 if (!$property->isStatic() && !in_array($property->getName(), $typed, true)) {
                     $missing[] = $name . '::' . $property->getName();

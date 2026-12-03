@@ -149,7 +149,7 @@ class RequestPayloadsTest extends TestCase
     {
         return array(
             'validate' => array(
-                function ($c, $w, $csv, $out, $D) { $c->validate("a@example.com", "1.2.3.4", self::options(array("timeout" => 10, "activityData" => true, "verifyPlus" => false, "domainInfo" => true, "greylistProcessing" => true, "callbackUrl" => $D))); },
+                function ($c, $w, $csv, $out, $D) { $c->validate("a@example.com", "1.2.3.4", self::options(array("timeout" => 10, "activityData" => true, "verifyPlus" => false, "domainInfo" => true, "awaitDomainInfo" => false, "greylistProcessing" => true, "callbackUrl" => $D))); },
                 array (
                   'verb' => 'GET',
                   'url' => 'api.zerobounce.net/v2/validate',
@@ -161,6 +161,7 @@ class RequestPayloadsTest extends TestCase
                     'activity_data' => 'true',
                     'verify_plus' => 'false',
                     'domain_info' => 'true',
+                    'await' => 'false',
                     'greylist_processing' => 'true',
                     'callback_url' => 'https://example.com/d',
                   ),

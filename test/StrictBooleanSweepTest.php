@@ -136,6 +136,7 @@ class StrictBooleanSweepTest extends TestCase
                 'activity_data' => $validate('activityData'),
                 'verify_plus' => $validate('verifyPlus'),
                 'domain_info' => $validate('domainInfo'),
+                'await' => $validate('awaitDomainInfo'),
                 'greylist_processing' => $validate('greylistProcessing'),
             ),
             'validateBatch' => array('activity_data' => $validate('activityData'), 'verify_plus' => $validate('verifyPlus')),

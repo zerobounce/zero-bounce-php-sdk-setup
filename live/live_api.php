@@ -339,6 +339,7 @@ function validationSpend()
         $options->activityData = true;
         $options->verifyPlus = true;
         $options->domainInfo = true;
+        $options->awaitDomainInfo = true;
         $options->greylistProcessing = true;
         $options->callbackUrl = CALLBACK;
         check($client->validate(SANDBOX, null, $options) !== null, 'no response');

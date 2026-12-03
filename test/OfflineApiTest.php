@@ -988,6 +988,8 @@ return true;
         $client->validate('a@example.com');
         $plain = $this->only($api);
         $this->assertArrayNotHasKey('domain_info', $plain['fields']);
+        $this->assertArrayNotHasKey('await', $plain['fields']);
+        $this->assertStringNotContainsString('await', $plain['url']);
         $this->assertArrayNotHasKey('greylist_processing', $plain['fields']);
         $this->assertArrayNotHasKey('callback_url', $plain['fields']);
 
@@ -999,6 +1001,31 @@ return true;
         $set = $this->only($api);
         $this->assertSame('true', (string)$set['fields']['domain_info']);
         $this->assertSame('false', (string)$set['fields']['greylist_processing']);
+        $this->assertArrayNotHasKey('await', $set['fields']);
+
+        foreach (array(true, false) as $flag) {
+            foreach (array(false, true) as $post) {
+                $api->clear();
+                $options = new ZBValidateOptions();
+                $options->domainInfo = true;
+                $options->awaitDomainInfo = $flag;
+                $options->usePost = $post;
+                $client->validate('a@example.com', null, $options);
+                $sent = $this->only($api);
+                $this->assertSame($post ? 'POST' : 'GET', $sent['method']);
+                $this->assertSame($flag ? 'true' : 'false', (string)$sent['fields']['await']);
+                $this->assertSame('true', (string)$sent['fields']['domain_info']);
+            }
+        }
+
+        // validateBatch never sends it.
+        $api->clear();
+        $options = new ZBValidateOptions();
+        $options->awaitDomainInfo = true;
+        $client->validateBatch(array('a@example.com'), $options);
+        $batch = $this->only($api);
+        $this->assertArrayNotHasKey('await', $batch['fields']);
+        $this->assertStringNotContainsString('await', $batch['url'] . $batch['body']);
 
         $api->clear();
         $options = new ZBValidateOptions();

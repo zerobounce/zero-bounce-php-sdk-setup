@@ -416,7 +416,7 @@ final class ZeroBounce implements ZeroBounceInterface
             // Parsed strictly up front, on a copy so the caller's object is untouched.
             $options = clone $options;
             foreach (array('activityData' => 'activity_data', 'verifyPlus' => 'verify_plus',
-                'domainInfo' => 'domain_info', 'greylistProcessing' => 'greylist_processing') as $property => $name) {
+                'domainInfo' => 'domain_info', 'awaitDomainInfo' => 'await', 'greylistProcessing' => 'greylist_processing') as $property => $name) {
                 if ($options->{$property} !== null) {
                     $options->{$property} = self::strictBool($options->{$property}, $name);
                 }
@@ -452,6 +452,9 @@ final class ZeroBounce implements ZeroBounceInterface
             if ($options->domainInfo !== null) {
                 $fields['domain_info'] = $options->domainInfo ? "true" : "false";
             }
+            if ($options->awaitDomainInfo !== null) {
+                $fields['await'] = $options->awaitDomainInfo ? "true" : "false";
+            }
             if ($options->greylistProcessing !== null) {
                 $fields['greylist_processing'] = $options->greylistProcessing ? "true" : "false";
             }
@@ -480,6 +483,9 @@ final class ZeroBounce implements ZeroBounceInterface
             }
             if ($options->domainInfo !== null) {
                 $url .= "&domain_info=" . ($options->domainInfo ? "true" : "false");
+            }
+            if ($options->awaitDomainInfo !== null) {
+                $url .= "&await=" . ($options->awaitDomainInfo ? "true" : "false");
             }
             if ($options->greylistProcessing !== null) {
                 $url .= "&greylist_processing=" . ($options->greylistProcessing ? "true" : "false");

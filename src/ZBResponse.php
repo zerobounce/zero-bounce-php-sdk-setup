@@ -80,6 +80,17 @@ class ZBResponse
     }
 
     /**
+     * Single nested objects, by JSON key: a response object to check the value
+     * with. null is accepted; anything that is not a JSON object is an error.
+     *
+     * @return array<string, ZBResponse>
+     */
+    protected function objectShapes()
+    {
+        return array();
+    }
+
+    /**
      * Checks beyond the JSON type (e.g. a string that must hold an integer).
      *
      * @param array $json
@@ -124,6 +135,21 @@ class ZBResponse
                     self::checkTypes($item, $shape, $where, $rawRow);
                 }
             }
+        }
+        foreach ($this->objectShapes() as $name => $shape) {
+            if (!array_key_exists($name, $json) || $json[$name] === null) {
+                continue;
+            }
+            $rawObject = self::rawChild($raw, $name);
+            $value = $json[$name];
+            // With the raw body known an object is a stdClass; without it {} and [] read alike,
+            // so only a non-empty list is certainly not an object.
+            $isObject = is_array($value)
+                && ($raw !== null ? $rawObject instanceof \stdClass : ($value === array() || !self::isList($value)));
+            if (!$isObject) {
+                throw self::wrongField($path . $name . ' has the wrong type');
+            }
+            $shape->checkShape($value, $path . $name . '.', $rawObject);
         }
         $this->checkValues($json);
     }

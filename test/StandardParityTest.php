@@ -397,11 +397,13 @@ while (time() < $until && ($c = @stream_socket_accept($server, 1)) !== false || 
         $options->activityData = 'false';
         $options->verifyPlus = 'TRUE';
         $options->domainInfo = 0;
+        $options->awaitDomainInfo = 'TRUE';
         $client->validate('a@example.com', null, $options);
         $sent = $api->take()[0]['fields'];
         $this->assertSame('false', $sent['activity_data']);
         $this->assertSame('true', $sent['verify_plus']);
         $this->assertSame('false', $sent['domain_info']);
+        $this->assertSame('true', $sent['await']);
         $this->assertSame('false', $options->activityData, 'the caller\'s options are not changed');
 
         $client->validateS3File(array(

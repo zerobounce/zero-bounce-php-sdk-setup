@@ -137,17 +137,24 @@ class ZBValidateResponse extends ZBResponse
     public $processedAt;
 
     /**
-     * With domainInfo: whether the domain has a website ("True", "False" or "unchecked").
+     * With domainInfo: whether the domain has a website ("true", "false" or "unchecked").
      * @var string|null
      */
     public $domainWebsiteExists;
 
     /**
-     * With domainInfo: the WHOIS registrant company, "Registrant info not found"
+     * With domainInfo: the WHOIS registrant company, "not_found"
      * or "unchecked".
      * @var string|null
      */
     public $domainRegistrantCompanyName;
+
+    /**
+     * With domainInfo and awaitDomainInfo: the services and integrations detected
+     * for the domain, or null when the API did not send them.
+     * @var ZBDomainDetectedServices|null
+     */
+    public $domainDetectedServices;
 
     /**
      * Set instead of a result while greylist processing is still running; validate
@@ -211,6 +218,11 @@ class ZBValidateResponse extends ZBResponse
         );
     }
 
+    protected function objectShapes()
+    {
+        return array('domain_detected_services' => new ZBDomainDetectedServices());
+    }
+
     /**
      * address and status, except in the greylist answer {"Message": "..."},
      * which is a result without either.
@@ -240,6 +252,14 @@ class ZBValidateResponse extends ZBResponse
                 return ZBValidateSubStatus::__default;
             }
             return ZBValidateSubStatus::getByValue($value) ?? (string)$value;
+        }
+        if ($classKey === "domainDetectedServices") {
+            if (!is_array($value)) {
+                return null;
+            }
+            $services = new ZBDomainDetectedServices();
+            $services->Deserialize($value);
+            return $services;
         }
         return parent::getValue($classKey, $value);
     }
@@ -276,6 +296,7 @@ class ZBValidateResponse extends ZBResponse
             "processedAt=" . $this->stringField($this->processedAt) . ", " .
             "domainWebsiteExists=" . $this->stringField($this->domainWebsiteExists) . ", " .
             "domainRegistrantCompanyName=" . $this->stringField($this->domainRegistrantCompanyName) . ", " .
+            "domainDetectedServices=" . ($this->domainDetectedServices === null ? "NULL" : $this->domainDetectedServices) . ", " .
             "message=" . $this->stringField($this->message) . ", " .
             "error=" . $this->stringField($this->error) . "}";
     }

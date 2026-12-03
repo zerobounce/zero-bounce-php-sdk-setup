@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ZBValidateOptions::$awaitDomainInfo`: sends `await=true|false` on `validate` (GET and POST) only when set, parsed strictly like `domainInfo`. It only has an effect with `domainInfo = true`, can add up to about 30 s (keep the HTTP timeout at 60 s or more; the default is 120 s) and is never sent on `validateBatch`.
+- `ZBValidateResponse::$domainDetectedServices`: a `ZBDomainDetectedServices` with `integrations` and `services` lists of `ZBDetectedService` (`name`, `key`, `category`), or `null` when the API does not send it. The wrong JSON type anywhere in it is an API error with status 200.
+
+### Fixed
+
+- The documented values of `domainWebsiteExists` and `domainRegistrantCompanyName` were wrong: they are `"true"`, `"false"` and `"unchecked"`, and a name, `"not_found"` or `"unchecked"`.
+
 ## [4.1.0] - 2026-11-20
 
 ### Added
